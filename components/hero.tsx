@@ -14,9 +14,9 @@ const exchangeCounts = {
 } as const;
 
 const colorClasses = {
-	green: "text-emerald-400",
-	red: "text-red-400",
-	slate: "text-slate-300",
+	green: "text-emerald-200",
+	red: "text-red-200",
+	slate: "text-slate-200",
 } as const;
 
 interface StatBoxProps {
@@ -27,9 +27,9 @@ interface StatBoxProps {
 
 function StatBox({ count, label, color }: StatBoxProps): JSX.Element {
 	return (
-		<div className="bg-white/10 backdrop-blur rounded-xl p-6 text-center">
+		<div className="bg-black/10 backdrop-blur rounded-xl p-6 text-center">
 			<div className={`text-5xl font-bold ${colorClasses[color]}`}>{count}</div>
-			<div className="mt-2 text-xs sm:text-sm text-white/90 uppercase tracking-wide font-medium">{label}</div>
+			<div className="mt-2 text-xs sm:text-sm text-white uppercase tracking-wide font-medium">{label}</div>
 		</div>
 	);
 }
@@ -45,7 +45,7 @@ export function Hero({ lang }: HeroProps): JSX.Element {
 				<h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight max-w-4xl mx-auto">
 					{t("hero.title", lang)}
 				</h1>
-				<p className="mt-6 text-lg sm:text-xl text-white/80 max-w-4xl mx-auto flex flex-col gap-3">
+				<p className="mt-6 text-lg sm:text-xl text-white max-w-4xl mx-auto flex flex-col gap-3">
 					<span>
 						{t("hero.description_line_1_before", lang)}
 						<a
@@ -62,7 +62,7 @@ export function Hero({ lang }: HeroProps): JSX.Element {
 
 				<div className="mt-8 bg-white/5 backdrop-blur rounded-xl border border-white/10 p-6 sm:p-8 text-left max-w-3xl mx-auto">
 					<h2 className="text-xl sm:text-2xl font-bold mb-4 text-center">{t("hero.tracking.title", lang)}</h2>
-					<p className="text-white/90 leading-relaxed">{t("hero.tracking.description", lang)}</p>
+					<p className="text-white leading-relaxed">{t("hero.tracking.description", lang)}</p>
 				</div>
 
 				<div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-4xl mx-auto">

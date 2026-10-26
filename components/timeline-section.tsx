@@ -266,7 +266,7 @@ export default function TimelineSection(props: TimelineSectionProps): JSX.Elemen
 					<span className="text-slate-700 font-medium">{t("timeline.telegram_cta", lang)}</span>
 					<ExternalLink
 						href={TELEGRAM_CHANNEL_URL}
-						className="text-sky-600 hover:text-sky-700 hover:underline font-semibold"
+						className="text-sky-700 hover:text-sky-800 hover:underline font-semibold"
 					>
 						@stopkriptovalidacio
 					</ExternalLink>
