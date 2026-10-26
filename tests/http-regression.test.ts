@@ -11,6 +11,8 @@ import { sources } from "../data/sources.ts";
 import { localizePath } from "../utils/localized-path.ts";
 import { PUBLIC_PAGE_PATHS, STATIC_PAGE_PATHS } from "../utils/static-pages.ts";
 import { SITE_URL } from "../constants/seo.ts";
+import { events } from "../data/events.ts";
+import { t } from "../i18n/index.ts";
 
 const executeFile = promisify(execFile);
 const PAGES = {
@@ -115,6 +117,26 @@ test("language is isolated between concurrently requested static URLs", async ()
 		}),
 	);
 	expect(responses).toEqual(languages);
+});
+
+test("provider evidence and background events are available without JavaScript", async () => {
+	for (const lang of ["hu", "en"] as const) {
+		for (const slug of ["etoro", "bull-bitcoin", "coincash", "revolut"]) {
+			const response = await fetch(`${server.baseUrl}${localizePath(`/szolgaltatok/${slug}`, lang)}`);
+			expect(response.status).toBe(200);
+			const $ = load(await response.text());
+			expect($("main").text()).toContain(t(`exchanges.${slug}.summary`, lang));
+			expect($("#bizonyitek").parent().find("a[href]").length).toBeGreaterThan(0);
+			expect($("#bizonyitek").parent().find("time").attr("datetime")).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+		}
+		const background = load(await (await fetch(`${server.baseUrl}${localizePath("/hatter", lang)}`)).text());
+		for (const [slug, event] of Object.entries(events).filter(([, event]) => event.type === "tertiary")) {
+			expect(background(`[id='${slug}'] h3`).text()).toBe(event.title[lang]);
+		}
+		for (const slug of ["nincs-ilyen-szolgaltato", "constructor", "binance"]) {
+			expect((await fetch(`${server.baseUrl}${localizePath(`/szolgaltatok/${slug}`, lang)}`)).status).toBe(404);
+		}
+	}
 });
 
 test("static documents depend only on path, not cookies, headers or query filters", async () => {

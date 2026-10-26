@@ -77,3 +77,31 @@ export function getSourceHead(lang: SupportedLanguage, slug: string) {
 		],
 	};
 }
+
+export function getDocumentHead(lang: SupportedLanguage, path: string, title: string, description: string) {
+	return {
+		meta: [
+			{ title },
+			{ name: "description", content: description },
+			{ name: "robots", content: "index, follow" },
+			{ property: "og:type", content: "article" },
+			{ property: "og:title", content: title },
+			{ property: "og:description", content: description },
+			{ property: "og:url", content: buildCanonicalUrl(path, lang) },
+			{ property: "og:image", content: `${SITE_URL}${DEFAULT_OG_IMAGE}` },
+			{ property: "og:locale", content: OG_LOCALES[lang] },
+			{ name: "twitter:card", content: "summary_large_image" },
+		],
+		links: [
+			{ rel: "canonical", href: buildCanonicalUrl(path, lang) },
+			...ICON_LINKS,
+			...buildHreflangUrls(path).map(({ lang, url }) => ({ rel: "alternate", hrefLang: lang, href: url })),
+		],
+		scripts: [
+			{
+				type: "application/ld+json",
+				children: JSON.stringify(buildDocumentJsonLd({ lang, path, title, description })).replaceAll("<", "\\u003c"),
+			},
+		],
+	};
+}

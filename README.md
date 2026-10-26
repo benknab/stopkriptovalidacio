@@ -50,7 +50,7 @@ Node.js runs build/maintenance tools; production is static and needs no Node ser
 
 ### Production
 
-`pnpm build` prerenders 16 content pages (both languages), writes a static sitemap and 404 page, and verifies that the
+`pnpm build` prerenders the public page inventory (both languages), writes a static sitemap and 404 page, and verifies that the
 export has real HTML and no backend dependencies. **Deploy only `dist/client`**. The `dist/server` bundle is used for
 build-time rendering and must not be deployed.
 
@@ -86,6 +86,10 @@ hydration and continue to support reloads and browser history. Content changes r
 Editorial dates live in `utils/content-dates.ts`; source publication/update dates live in `data/sources.json`.
 Update them when the corresponding content changes, not when deploying. These dates feed visible page timestamps,
 JSON-LD and sitemap `lastmod`. Historical event dates describe the event, not when we published its account.
+
+Provider detail pages are registered in `data/provider-pages.ts`, with an explicit status-evidence event and editorial dates.
+Their summaries reuse exchange translations and their histories reuse timeline events. Add a page only when its status
+has linked evidence. The `/hatter/` page exposes background events without requiring the timeline's JavaScript filter.
 
 The global 404 fallback keeps its prerendered HTML and stylesheet but does not load the app hydration runtime.
 A small inline script selects its document language and home link from the requested URL, without a backend.

@@ -196,7 +196,15 @@ try {
 		await browser("screenshot", resolve(ARTIFACT_DIRECTORY, `home-${lang}-desktop.png`));
 		await checkBaseline("home");
 
-		for (const path of ["/", "/rolunk", "/kriptovalidalas", "/forras/etoro-email-visszateres", "/szavazas"]) {
+		for (const path of [
+			"/",
+			"/rolunk",
+			"/kriptovalidalas",
+			"/forras/etoro-email-visszateres",
+			"/szavazas",
+			"/szolgaltatok/etoro",
+			"/hatter",
+		]) {
 			await open(path);
 			await check(
 				`document.documentElement.lang === ${JSON.stringify(lang)} && !!document.querySelector('main h1')`,

@@ -12,6 +12,7 @@ import type { EventType, TimelineEvent } from "../data/types.ts";
 import { useBooleanQueryParam } from "../hooks/use-root-query-params.ts";
 import { type SupportedLanguage, t } from "../i18n/index.ts";
 import { localizePath } from "../utils/localized-path.ts";
+import { Link } from "./link.tsx";
 
 function formatDate(date: Date, lang: SupportedLanguage): string {
 	return date.toLocaleDateString(lang === "hu" ? "hu-HU" : "en-US", {
@@ -26,7 +27,7 @@ function getTodayInBudapest(date: Date): Date {
 	return new Date(date.toLocaleDateString("en-CA", { timeZone: "Europe/Budapest" }));
 }
 
-function TimelineSource({
+export function TimelineSource({
 	slug,
 	source,
 	lang,
@@ -128,7 +129,7 @@ function getTitleClassName(type: TimelineEvent["type"]): string {
 	}
 }
 
-function TimelineItem({
+export function TimelineItem({
 	slug,
 	event,
 	lang,
@@ -307,6 +308,11 @@ export default function TimelineSection(props: TimelineSectionProps): JSX.Elemen
 			</div>
 
 			{/* Timeline events */}
+			<p className="mb-6">
+				<Link href="/hatter" lang={lang}>
+					{t("background.link", lang)}
+				</Link>
+			</p>
 			<div className="space-y-0">
 				{filteredEvents.map(([slug, event]) => (
 					<TimelineItem key={slug} slug={slug} event={event} lang={lang} />

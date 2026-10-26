@@ -2,6 +2,11 @@ import type { JSX } from "react";
 import { type Exchange, exchanges, type ExchangeSlug, type ExchangeStatus } from "../data/exchanges.ts";
 import { type SupportedLanguage, t } from "../i18n/index.ts";
 import { H2 } from "./h2.tsx";
+import { providerPages } from "../data/provider-pages.ts";
+import { getProviderEvents } from "../utils/provider-content.ts";
+import { Link } from "./link.tsx";
+import { TimelineSource } from "./timeline-section.tsx";
+import { sources } from "../data/sources.ts";
 
 const statusPriority: Record<ExchangeStatus, number> = {
 	operating: 0,
@@ -72,6 +77,7 @@ function formatDate(date: Date, lang: SupportedLanguage): string {
 
 function ExchangeCard({ slug, exchange, lang }: ExchangeCardProps): JSX.Element {
 	const colors = exchange.returnStatus ? returnColors : statusColors[exchange.status];
+	const evidence = getProviderEvents(slug)[0]?.[1];
 
 	return (
 		<div
@@ -117,6 +123,23 @@ function ExchangeCard({ slug, exchange, lang }: ExchangeCardProps): JSX.Element 
 							{t("exchanges.return_confirmed_on", lang)} {formatDate(exchange.returnConfirmationDate, lang)}
 						</p>
 					)}
+				</div>
+			)}
+			{evidence && evidence.sourceSlugs.size > 0 && (
+				<div className="mt-4 pt-3 border-t border-slate-200 space-y-2">
+					<p className="text-xs font-semibold text-slate-600">{t("providers.evidence", lang)}</p>
+					{[...evidence.sourceSlugs].map((sourceSlug) => (
+						<div key={sourceSlug}>
+							<TimelineSource slug={sourceSlug} source={sources[sourceSlug]} lang={lang} />
+						</div>
+					))}
+				</div>
+			)}
+			{providerPages[slug] && (
+				<div className="mt-4">
+					<Link href={`/szolgaltatok/${slug}`} lang={lang}>
+						{t("providers.details", lang, { name: exchange.name })}
+					</Link>
 				</div>
 			)}
 		</div>

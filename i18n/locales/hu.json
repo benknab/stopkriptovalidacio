@@ -114,6 +114,21 @@
 			"background": "Háttéresemények"
 		}
 	},
+	"background": {
+		"title": "A kriptovalidáció háttere és dokumentumai",
+		"description": "A magyar kriptovalidáció történeti háttéreseményei, parlamenti dokumentumai és kapcsolódó forrásai dátum szerint.",
+		"link": "Háttéresemények és dokumentumok külön oldalon"
+	},
+	"providers": {
+		"title": "{{name}}: magyarországi kriptoszolgáltatások",
+		"description": "{{name}} magyarországi állapota: {{status}}. {{summary}}",
+		"back": "Összes érintett szolgáltató",
+		"evidence": "A státusz forrásai",
+		"evidence_date": "A legutóbbi dokumentált esemény:",
+		"evidence_note": "Az összefoglaló az alábbi, dátumhoz kötött forrásokon alapul. Az oldal frissítési dátuma nem jelenti a szolgáltatás elérhetőségének új ellenőrzését.",
+		"history": "Korlátozások és visszatérés idővonala",
+		"details": "{{name}}: részletes helyzetkép"
+	},
 	"common": {
 		"page_updated": "Az oldal tartalma frissítve:",
 		"coming_soon": "Hamarosan..."

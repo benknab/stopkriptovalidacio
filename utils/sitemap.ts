@@ -1,28 +1,19 @@
 import { buildCanonicalUrl, buildHreflangUrls } from "./seo.ts";
-import { FIRST_PARTY_SOURCE_PATHS } from "./static-pages.ts";
+import { INDEXABLE_PAGE_PATHS } from "./static-pages.ts";
 import { getContentDates } from "./content-dates.ts";
 
-const SITEMAP_PAGES = [
-	{ path: "/", priority: "1.0", changefreq: "weekly" },
-	{ path: "/kriptovalidalas", priority: "0.9", changefreq: "weekly" },
-	{ path: "/szavazas", priority: "0.8", changefreq: "weekly" },
-	{ path: "/rolunk", priority: "0.8", changefreq: "monthly" },
-	...FIRST_PARTY_SOURCE_PATHS.map((path) => ({ path, priority: "0.7", changefreq: "monthly" })),
-];
 const LANGUAGES = ["hu", "en"] as const;
 
 export function buildSitemap(): string {
-	const urls = SITEMAP_PAGES.flatMap(({ path, priority, changefreq }) =>
+	const urls = INDEXABLE_PAGE_PATHS.flatMap((path) =>
 		LANGUAGES.map((lang) => {
+			const dates = getContentDates(path);
 			const alternates = buildHreflangUrls(path)
 				.map(({ lang, url }) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${url}" />`)
 				.join("\n");
 			return `  <url>
     <loc>${buildCanonicalUrl(path, lang)}</loc>
-${getContentDates(path) ? `    <lastmod>${getContentDates(path)!.updatedOn}</lastmod>\n` : ""}\
-    <changefreq>${changefreq}</changefreq>
-    <priority>${priority}</priority>
-${alternates}
+${dates ? `    <lastmod>${dates.updatedOn}</lastmod>\n` : ""}${alternates}
   </url>`;
 		}),
 	);

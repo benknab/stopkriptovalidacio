@@ -114,6 +114,21 @@
 			"background": "Background events"
 		}
 	},
+	"background": {
+		"title": "Crypto validation background and documents",
+		"description": "Historical background events, parliamentary documents, and sources concerning Hungarian crypto validation, organized by date.",
+		"link": "Read background events and documents on a separate page"
+	},
+	"providers": {
+		"title": "{{name}} crypto services in Hungary",
+		"description": "{{name}} status in Hungary: {{status}}. {{summary}}",
+		"back": "All affected providers",
+		"evidence": "Status sources",
+		"evidence_date": "Latest documented event:",
+		"evidence_note": "This summary is based on the dated sources below. The page update date does not represent a new check of service availability.",
+		"history": "Restrictions and return timeline",
+		"details": "{{name}}: detailed status"
+	},
 	"common": {
 		"page_updated": "Page content updated:",
 		"coming_soon": "Coming soon..."

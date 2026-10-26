@@ -9,6 +9,8 @@ import { t } from "../../../i18n/index.ts";
 import { events } from "../../../data/events.ts";
 import { getEventPath } from "../../../utils/event-path.ts";
 import { formatDate } from "../../../utils/format-date.ts";
+import { providerPages } from "../../../data/provider-pages.ts";
+import { exchanges } from "../../../data/exchanges.ts";
 
 export const Route = createFileRoute("/{-$lang}/forras/$slug")({
 	beforeLoad: ({ params }) => {
@@ -27,6 +29,11 @@ function SourceDetail(): JSX.Element {
 	const title = source.title[lang];
 	const relatedEvents = Object.entries(events).filter(
 		([, event]) => event.type !== "telegram" && event.sourceSlugs.has(slug),
+	);
+	const providerSlugs = new Set(
+		relatedEvents
+			.flatMap(([, event]) => [...event.exchangeSlugs])
+			.filter((providerSlug) => providerPages[providerSlug]),
 	);
 
 	return (
@@ -80,6 +87,17 @@ function SourceDetail(): JSX.Element {
 						))}
 					</ul>
 				</section>
+			)}
+			{providerSlugs.size > 0 && (
+				<ul className="mt-8 space-y-3">
+					{[...providerSlugs].map((providerSlug) => (
+						<li key={providerSlug}>
+							<Link href={`/szolgaltatok/${providerSlug}`} lang={lang}>
+								{t("providers.details", lang, { name: exchanges[providerSlug].name })}
+							</Link>
+						</li>
+					))}
+				</ul>
 			)}
 		</Layout>
 	);

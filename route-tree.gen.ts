@@ -12,10 +12,12 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as R404RouteImport } from './routes/404'
 import { Route as Char123LangChar125RouteImport } from './routes/{-$lang}'
 import { Route as Char123LangChar125IndexRouteImport } from './routes/{-$lang}/index'
+import { Route as Char123LangChar125HatterRouteImport } from './routes/{-$lang}/hatter'
 import { Route as Char123LangChar125KriptovalidalasRouteImport } from './routes/{-$lang}/kriptovalidalas'
 import { Route as Char123LangChar125RolunkRouteImport } from './routes/{-$lang}/rolunk'
 import { Route as Char123LangChar125SzavazasRouteImport } from './routes/{-$lang}/szavazas'
 import { Route as Char123LangChar125ForrasSlugRouteImport } from './routes/{-$lang}/forras/$slug'
+import { Route as Char123LangChar125SzolgaltatokSlugRouteImport } from './routes/{-$lang}/szolgaltatok/$slug'
 
 const R404Route = R404RouteImport.update({
   id: '/404',
@@ -32,6 +34,12 @@ const Char123LangChar125IndexRoute = Char123LangChar125IndexRouteImport.update({
   path: '/',
   getParentRoute: () => Char123LangChar125Route,
 } as any)
+const Char123LangChar125HatterRoute =
+  Char123LangChar125HatterRouteImport.update({
+    id: '/hatter',
+    path: '/hatter',
+    getParentRoute: () => Char123LangChar125Route,
+  } as any)
 const Char123LangChar125KriptovalidalasRoute =
   Char123LangChar125KriptovalidalasRouteImport.update({
     id: '/kriptovalidalas',
@@ -56,61 +64,79 @@ const Char123LangChar125ForrasSlugRoute =
     path: '/forras/$slug',
     getParentRoute: () => Char123LangChar125Route,
   } as any)
+const Char123LangChar125SzolgaltatokSlugRoute =
+  Char123LangChar125SzolgaltatokSlugRouteImport.update({
+    id: '/szolgaltatok/$slug',
+    path: '/szolgaltatok/$slug',
+    getParentRoute: () => Char123LangChar125Route,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/404': typeof R404Route
   '/{-$lang}': typeof Char123LangChar125RouteWithChildren
+  '/{-$lang}/hatter': typeof Char123LangChar125HatterRoute
   '/{-$lang}/kriptovalidalas': typeof Char123LangChar125KriptovalidalasRoute
   '/{-$lang}/rolunk': typeof Char123LangChar125RolunkRoute
   '/{-$lang}/szavazas': typeof Char123LangChar125SzavazasRoute
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
   '/{-$lang}/forras/$slug': typeof Char123LangChar125ForrasSlugRoute
+  '/{-$lang}/szolgaltatok/$slug': typeof Char123LangChar125SzolgaltatokSlugRoute
 }
 export interface FileRoutesByTo {
   '/404': typeof R404Route
+  '/{-$lang}/hatter': typeof Char123LangChar125HatterRoute
   '/{-$lang}/kriptovalidalas': typeof Char123LangChar125KriptovalidalasRoute
   '/{-$lang}/rolunk': typeof Char123LangChar125RolunkRoute
   '/{-$lang}/szavazas': typeof Char123LangChar125SzavazasRoute
   '/{-$lang}': typeof Char123LangChar125IndexRoute
   '/{-$lang}/forras/$slug': typeof Char123LangChar125ForrasSlugRoute
+  '/{-$lang}/szolgaltatok/$slug': typeof Char123LangChar125SzolgaltatokSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/404': typeof R404Route
   '/{-$lang}': typeof Char123LangChar125RouteWithChildren
+  '/{-$lang}/hatter': typeof Char123LangChar125HatterRoute
   '/{-$lang}/kriptovalidalas': typeof Char123LangChar125KriptovalidalasRoute
   '/{-$lang}/rolunk': typeof Char123LangChar125RolunkRoute
   '/{-$lang}/szavazas': typeof Char123LangChar125SzavazasRoute
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
   '/{-$lang}/forras/$slug': typeof Char123LangChar125ForrasSlugRoute
+  '/{-$lang}/szolgaltatok/$slug': typeof Char123LangChar125SzolgaltatokSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/404'
     | '/{-$lang}'
+    | '/{-$lang}/hatter'
     | '/{-$lang}/kriptovalidalas'
     | '/{-$lang}/rolunk'
     | '/{-$lang}/szavazas'
     | '/{-$lang}/'
     | '/{-$lang}/forras/$slug'
+    | '/{-$lang}/szolgaltatok/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/404'
+    | '/{-$lang}/hatter'
     | '/{-$lang}/kriptovalidalas'
     | '/{-$lang}/rolunk'
     | '/{-$lang}/szavazas'
     | '/{-$lang}'
     | '/{-$lang}/forras/$slug'
+    | '/{-$lang}/szolgaltatok/$slug'
   id:
     | '__root__'
     | '/404'
     | '/{-$lang}'
+    | '/{-$lang}/hatter'
     | '/{-$lang}/kriptovalidalas'
     | '/{-$lang}/rolunk'
     | '/{-$lang}/szavazas'
     | '/{-$lang}/'
     | '/{-$lang}/forras/$slug'
+    | '/{-$lang}/szolgaltatok/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -141,6 +167,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125IndexRouteImport
       parentRoute: typeof Char123LangChar125Route
     }
+    '/{-$lang}/hatter': {
+      id: '/{-$lang}/hatter'
+      path: '/hatter'
+      fullPath: '/{-$lang}/hatter'
+      preLoaderRoute: typeof Char123LangChar125HatterRouteImport
+      parentRoute: typeof Char123LangChar125Route
+    }
     '/{-$lang}/kriptovalidalas': {
       id: '/{-$lang}/kriptovalidalas'
       path: '/kriptovalidalas'
@@ -169,24 +202,36 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125ForrasSlugRouteImport
       parentRoute: typeof Char123LangChar125Route
     }
+    '/{-$lang}/szolgaltatok/$slug': {
+      id: '/{-$lang}/szolgaltatok/$slug'
+      path: '/szolgaltatok/$slug'
+      fullPath: '/{-$lang}/szolgaltatok/$slug'
+      preLoaderRoute: typeof Char123LangChar125SzolgaltatokSlugRouteImport
+      parentRoute: typeof Char123LangChar125Route
+    }
   }
 }
 
 interface Char123LangChar125RouteChildren {
+  Char123LangChar125HatterRoute: typeof Char123LangChar125HatterRoute
   Char123LangChar125KriptovalidalasRoute: typeof Char123LangChar125KriptovalidalasRoute
   Char123LangChar125RolunkRoute: typeof Char123LangChar125RolunkRoute
   Char123LangChar125SzavazasRoute: typeof Char123LangChar125SzavazasRoute
   Char123LangChar125IndexRoute: typeof Char123LangChar125IndexRoute
   Char123LangChar125ForrasSlugRoute: typeof Char123LangChar125ForrasSlugRoute
+  Char123LangChar125SzolgaltatokSlugRoute: typeof Char123LangChar125SzolgaltatokSlugRoute
 }
 
 const Char123LangChar125RouteChildren: Char123LangChar125RouteChildren = {
+  Char123LangChar125HatterRoute: Char123LangChar125HatterRoute,
   Char123LangChar125KriptovalidalasRoute:
     Char123LangChar125KriptovalidalasRoute,
   Char123LangChar125RolunkRoute: Char123LangChar125RolunkRoute,
   Char123LangChar125SzavazasRoute: Char123LangChar125SzavazasRoute,
   Char123LangChar125IndexRoute: Char123LangChar125IndexRoute,
   Char123LangChar125ForrasSlugRoute: Char123LangChar125ForrasSlugRoute,
+  Char123LangChar125SzolgaltatokSlugRoute:
+    Char123LangChar125SzolgaltatokSlugRoute,
 }
 
 const Char123LangChar125RouteWithChildren =
