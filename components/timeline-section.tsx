@@ -149,7 +149,9 @@ function TimelineItem({
 
 			{/* Content */}
 			<div className="space-y-2">
-				<time className="text-sm text-slate-500">{formatDate(event.date, lang)}</time>
+				<time dateTime={event.date.toISOString().split("T")[0]} className="text-sm text-slate-500">
+					{formatDate(event.date, lang)}
+				</time>
 
 				<h3 className={`text-lg font-medium ${getTitleClassName(event.type)}`}>
 					<a href={`#${slug}`} className="hover:underline underline-offset-2">

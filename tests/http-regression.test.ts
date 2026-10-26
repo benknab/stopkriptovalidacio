@@ -85,6 +85,27 @@ test("legacy slashless URLs redirect permanently without losing encoded query pa
 	}
 });
 
+test("structured data identifies each document and uses its visible editorial dates", async () => {
+	for (const path of STATIC_PAGE_PATHS) {
+		const $ = load(await (await fetch(`${server.baseUrl}${path}`)).text());
+		const canonical = $("link[rel=canonical]").attr("href");
+		const schema = JSON.parse($("script[type='application/ld+json']").text());
+		const article = schema["@graph"].find((node: Record<string, unknown>) => node["@type"] === "Article");
+		if (article) {
+			expect(article["@id"]).toBe(`${canonical}#article`);
+			expect(article.mainEntityOfPage["@id"]).toBe(canonical);
+			expect(article.datePublished <= article.dateModified).toBe(true);
+			expect(article.dateModified).toBe($("[data-content-updated] time").attr("datetime"));
+		}
+		const timeline = schema["@graph"].find((node: Record<string, unknown>) => node["@type"] === "ItemList");
+		for (const { item } of timeline?.itemListElement ?? []) {
+			const id = new URL(item.url).hash.slice(1);
+			expect($(`[id='${id}']`), item.url).toHaveLength(1);
+			expect($(`[id='${id}'] time`).attr("datetime")).toBe(item.temporalCoverage);
+		}
+	}
+});
+
 test("language is isolated between concurrently requested static URLs", async () => {
 	const languages = ["en", "hu", "en", "hu", "en", "hu"] as const;
 	const responses = await Promise.all(
@@ -187,6 +208,12 @@ test("static sitemap has both language URLs, alternates and cache headers", asyn
 		const pageHtml = load(await page.text());
 		expect(pageHtml("link[rel=canonical]").attr("href")).toBe(url);
 		expect(pageHtml("meta[name=robots]").attr("content"), url).toBe("index, follow");
+		const lastmod = $("url")
+			.filter((_, element) => $(element).find("loc").text() === url)
+			.find("lastmod")
+			.text();
+		expect(lastmod).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+		expect(pageHtml("[data-content-updated] time").attr("datetime")).toBe(lastmod);
 	}
 	for (const element of $("xhtml\\:link").toArray()) {
 		expect(locations.has($(element).attr("href") ?? "")).toBe(true);

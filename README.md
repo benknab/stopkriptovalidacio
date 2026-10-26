@@ -83,6 +83,10 @@ are no longer used.
 The default page content is present in the exported HTML without JavaScript. Query filters apply immediately after
 hydration and continue to support reloads and browser history. Content changes require a rebuild/redeployment.
 
+Editorial dates live in `utils/content-dates.ts`; source publication/update dates live in `data/sources.json`.
+Update them when the corresponding content changes, not when deploying. These dates feed visible page timestamps,
+JSON-LD and sitemap `lastmod`. Historical event dates describe the event, not when we published its account.
+
 The global 404 fallback keeps its prerendered HTML and stylesheet but does not load the app hydration runtime.
 A small inline script selects its document language and home link from the requested URL, without a backend.
 

@@ -1,5 +1,6 @@
 import { buildCanonicalUrl, buildHreflangUrls } from "./seo.ts";
 import { FIRST_PARTY_SOURCE_PATHS } from "./static-pages.ts";
+import { getContentDates } from "./content-dates.ts";
 
 const SITEMAP_PAGES = [
 	{ path: "/", priority: "1.0", changefreq: "weekly" },
@@ -18,6 +19,7 @@ export function buildSitemap(): string {
 				.join("\n");
 			return `  <url>
     <loc>${buildCanonicalUrl(path, lang)}</loc>
+${getContentDates(path) ? `    <lastmod>${getContentDates(path)!.updatedOn}</lastmod>\n` : ""}\
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
 ${alternates}

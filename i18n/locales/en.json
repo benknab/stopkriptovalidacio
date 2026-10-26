@@ -115,6 +115,7 @@
 		}
 	},
 	"common": {
+		"page_updated": "Page content updated:",
 		"coming_soon": "Coming soon..."
 	},
 	"impact": {

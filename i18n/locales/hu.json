@@ -115,6 +115,7 @@
 		}
 	},
 	"common": {
+		"page_updated": "Az oldal tartalma frissítve:",
 		"coming_soon": "Hamarosan..."
 	},
 	"impact": {

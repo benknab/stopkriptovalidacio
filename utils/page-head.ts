@@ -1,5 +1,5 @@
 import { PAGE_SEO_CONFIG, type PageId, DEFAULT_OG_IMAGE, OG_LOCALES, SITE_URL } from "../constants/seo.ts";
-import { buildJsonLd } from "../components/seo/json-ld.tsx";
+import { buildJsonLd, buildDocumentJsonLd } from "../components/seo/json-ld.tsx";
 import { sources } from "../data/sources.ts";
 import { type SupportedLanguage, t } from "../i18n/index.ts";
 import { buildCanonicalUrl, buildHreflangUrls } from "./seo.ts";
@@ -61,6 +61,19 @@ export function getSourceHead(lang: SupportedLanguage, slug: string) {
 			{ rel: "canonical", href: buildCanonicalUrl(`/forras/${slug}`, lang) },
 			...ICON_LINKS,
 			...buildHreflangUrls(`/forras/${slug}`).map(({ lang, url }) => ({ rel: "alternate", hrefLang: lang, href: url })),
+		],
+		scripts: [
+			{
+				type: "application/ld+json",
+				children: JSON.stringify(
+					buildDocumentJsonLd({
+						lang,
+						path: `/forras/${slug}`,
+						title: source.title[lang],
+						description: source.summary?.[lang] ?? source.title[lang],
+					}),
+				).replaceAll("<", "\\u003c"),
+			},
 		],
 	};
 }
