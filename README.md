@@ -10,21 +10,18 @@ This website tracks Hungary's crypto asset regulations:
 - Timeline of regulatory changes and their impacts
 - Crypto exchange service availability in Hungary
 - Parliamentary member database with voting records
-- Email template generator for contacting representatives
+- Original provider confirmations and historical source documents
 
-## Why
+## Current status
 
-- **500,000+ Hungarians** affected by unclear regulations
-- Major exchanges restricting or exiting (Revolut, eToro, Strike, Bitstamp, Kriptomat, Bitvavo, MoonPay, CoinCash)
-- Single approved validator (Caduceus) is a newly founded company with no crypto experience
-- Stricter than EU MiCA with criminal penalties for unclear violations
+The validation regime ended on August 7, 2026, when Act XXXVIII of 2026 entered into force.
+The site preserves the regulatory history and tracks which providers have restored services and where restrictions remain.
 
 ## Features
 
-- **Timeline**: 40+ regulatory events (May 2025 - January 2026)
-- **Exchange tracking**: 22 exchanges (operating/restricted/uncertain)
+- **Timeline**: Regulatory events, provider decisions and their sources
+- **Exchange tracking**: Restrictions, closures, announced returns and confirmed restorations
 - **MP database**: 199 parliamentary members with voting records
-- **Email generator**: Pre-written templates for contacting representatives
 - **Bilingual**: Hungarian and English
 
 ## Development
@@ -105,11 +102,14 @@ Image optimization uses the project-local Sharp dependency, with ImageMagick as 
 
 ### Regression coverage
 
-Tests cover both languages, page/SEO parity with the pre-migration production site, timeline visibility,
+Tests cover both languages, approved page/SEO fingerprints, timeline visibility,
 representative filtering and selection, email editing/copying, language-specific URLs, 404 responses, sitemap and static assets.
 The HTTP and browser suites exercise the actual static export using Wrangler Pages (not an SSR server).
 The browser suite covers desktop/mobile, direct filtered URLs, language switching, and hydration/runtime errors.
-Migration baseline fingerprints are intentionally fixed; review them when changing published content or styling.
+Baseline fingerprints are intentionally fixed; review them when changing published content or styling.
+After reviewing an intentional change, `pnpm test:browser --print-baseline` prints replacement fingerprints
+without changing the fixture; all other browser assertions still run. Update only the affected entries in
+`tests/fixtures/migration-baseline.json`, then run the regression tests normally.
 
 ## License
 

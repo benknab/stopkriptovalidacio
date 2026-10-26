@@ -6,15 +6,15 @@
 	"seo": {
 		"home": {
 			"title": "Véget ért a kriptovalidáció | Stop Kriptovalidáció",
-			"description": "A káros magyar kriptovalidációs rendszer megszűnt. Kövesse a korlátozást bejelentő kriptoszolgáltatók visszatérését és a szabályozás történetét."
+			"description": "A magyar kriptovalidációs rendszer 2026. augusztus 7-én megszűnt. Kövesse az érintett kriptoszolgáltatók visszatérését és a szabályozás történetét."
 		},
 		"about": {
 			"title": "Rólunk | Stop Kriptovalidáció - Kripto Validálás Magyarország",
-			"description": "Polgári kezdeményezés a magyar kripto validálás törvény dokumentálására. Tájékozódjon és írjon a képviselőjének."
+			"description": "Polgári kezdeményezés a megszűnt magyar kriptovalidációs rendszer, a szolgáltatók visszatérése és a parlamenti szavazások dokumentálására."
 		},
 		"crypto_validation": {
-			"title": "Mi az a Kripto Validálás? | Kripto Validátor Magyarország",
-			"description": "A kripto validálás fogalmát a törvény nem definiálja. Tájékozódjon a kripto validátor követelményekről és a szabályozás következményeiről."
+			"title": "Kriptovalidálás: megszűnés és történet | Stop Kriptovalidáció",
+			"description": "A kriptovalidálási kötelezettség 2026. augusztus 7-én megszűnt. A korábbi validátori rendszer és a hatályon kívül helyezés dokumentált összefoglalója."
 		},
 		"vote_history": {
 			"title": "T/11922 Szavazás | Stop Kriptovalidáció",
@@ -39,7 +39,7 @@
 		"description_link": "kriptovalidáció",
 		"description_line_1_after": " ellenőrzéshez kötötte a kriptoeszközök átváltását, a validáció elmulasztása pedig büntetőeljárással és akár szabadságvesztéssel is fenyegette a magyar felhasználókat.",
 		"description_line_2": "A bizonytalan szabályok miatt több szolgáltató korlátozta vagy leállította a szolgáltatásait Magyarországon.",
-		"description_line_3": "A rendszert 2026 nyarán megszüntették.",
+		"description_line_3": "A rendszer 2026. augusztus 7-én megszűnt.",
 		"restricted": "Korlátozott",
 		"closed": "Megszűnt",
 		"returned_or_returning": "Visszatért",
@@ -52,22 +52,25 @@
 		}
 	},
 	"crypto_validation": {
-		"title": "Mi az a kriptovalidálás?",
-		"intro": "A 2025. évi LXVII. törvény bevezette a \"kriptoeszköz-átváltást validáló szolgáltatás\" fogalmát. A törvény előírja a validálási kötelezettséget, de nem definiálja, hogy mit jelent pontosan a validálás.",
-		"unique_title": "Világszinten egyedülálló",
-		"unique_text": "A kriptovalidálás fogalma kizárólag Magyarországon létezik. Egyetlen más ország sem vezetett be hasonló követelményt. Az Európai Unió MiCA rendelete sem tartalmaz ilyen típusú validációs kötelezettséget.",
+		"title": "Mi volt a kriptovalidálás?",
+		"intro": "A kriptovalidálás a 2025-ben bevezetett magyar szabályozás szerinti, kriptoeszköz-átváltáshoz kapcsolódó ellenőrzés volt. A kriptovalidálási kötelezettség 2026. augusztus 7-én megszűnt.",
+		"current_status": "Kell még kriptovalidáció?",
+		"current_status_text": "Nem: a 2026. évi XXXVIII. törvény 2026. augusztus 7-i hatálybalépésével megszűnt a validátori rendszer jogszabályi alapja, hatályukat vesztették a validátori engedélyek, és hatályon kívül helyezték a kapcsolódó Btk.-tényállásokat. Ez nem jelenti azt, hogy minden korlátozó szolgáltató automatikusan visszatért Magyarországra.",
+		"history_title": "A korábbi szabályok – történeti áttekintés",
+		"unique_title": "Magyar többletkövetelmény",
+		"unique_text": "A magyar szabályozás a MiCA-rendeleten felüli validálási kötelezettséget vezetett be. Az Európai Unió MiCA-rendelete nem ír elő ilyen validátori rendszert.",
 		"criminal_title": "Büntetőjogi következmények",
-		"criminal_text": "A validálás nélküli kriptoeszköz-átváltás Magyarországon bűncselekménynek minősül. A szabályozás nem közigazgatási szankciót, hanem büntetőjogi felelősséget ír elő – ez nemzetközi összehasonlításban példa nélküli.",
-		"what_we_know": "Amit a törvény előír",
-		"what_we_know_text": "A kriptoeszköz-szolgáltatók csak akkor végezhetnek kriptoeszköz-átváltást, ha azt validáló szolgáltató validálja.",
-		"what_we_dont_know": "Ami nincs definiálva",
-		"what_we_dont_know_text": "A törvény nem határozza meg, hogy pontosan mit jelent a validálás, milyen folyamatokat foglal magában, és milyen kritériumok alapján minősül egy tranzakció validáltnak.",
-		"validator_title": "Mi az a kripto validátor?",
-		"validator_intro": "A kripto validátor (hivatalosan \"kriptoeszköz-átváltást validáló szolgáltató\") egy SZTFH engedéllyel rendelkező vállalkozás, amely a törvény szerint validálja a kriptoeszköz-átváltási tranzakciókat.",
-		"validator_requirements": "Validátor engedélyezés",
-		"validator_requirements_text": "A validátor szolgáltatóknak SZTFH engedéllyel kell rendelkezniük. Az SZTFH nyilvántartása szerint 2026. május 10. óta két aktív validátor szerepel: a Caduceus Zrt. és a Mikroháló Kft.",
-		"validator_problem": "A helyzet",
-		"validator_problem_text": "A validátorok számának bővülése ellenére a validálás pontos tartalma továbbra sincs jogszabályban definiálva. A szolgáltatók egy része inkább kivonul Magyarországról, mint hogy a tisztázatlan követelményeknek próbáljon megfelelni.",
+		"criminal_text": "A korábbi szabályozás büntetőjogi felelősséget is kapcsolt a kriptoeszköz-átváltáshoz. A kriptoeszközzel visszaélés és a jogosulatlan kriptoeszköz-átváltási szolgáltatás nyújtása Btk.-alcímeit 2026. augusztus 7-én hatályon kívül helyezték.",
+		"what_we_know": "A korábbi validálási kötelezettség",
+		"what_we_know_text": "A 2025. évi LXVII. törvény a kriptoeszköz-átváltási szolgáltatásokat validáló szolgáltató közreműködéséhez kötötte. Ezt a rendszert a 2026. évi XXXVIII. törvény megszüntette.",
+		"what_we_dont_know": "A szabályozás bizonytalansága",
+		"what_we_dont_know_text": "A validálás pontos tartalmával és gyakorlati megvalósításával kapcsolatos bizonytalanságok megnehezítették a szolgáltatók alkalmazkodását. Az idővonal megőrzi az akkori jogszabályokat, közleményeket és szolgáltatói döntéseket.",
+		"validator_title": "Mi volt a kripto validátor?",
+		"validator_intro": "A kripto validátor (hivatalosan \"kriptoeszköz-átváltást validáló szolgáltató\") az SZTFH engedélyével működő vállalkozás volt. Feladata a kriptoeszköz-átváltási tranzakciók validálása volt; ez nem azonos a blokklánchálózatok technikai validátori szerepével.",
+		"validator_requirements": "A korábbi engedélyezés",
+		"validator_requirements_text": "Az SZTFH nyilvántartásának 2026. május 10-i állapota szerint két aktív validátor szerepelt: a Caduceus Zrt. és a Mikroháló Kft. A validátori engedélyek 2026. augusztus 7-én hatályukat vesztették.",
+		"validator_problem": "A szolgáltatók helyzete a megszűnés után",
+		"validator_problem_text": "A validátori rendszer megszűnése nem állította helyre automatikusan a korlátozott szolgáltatásokat. A főoldalon külön követjük a visszatérés bejelentését, a tényleges újraindulást és a fennmaradó korlátozásokat.",
 		"sources_title": "Források",
 		"sources_text": "Az alábbi forrásokban olvashat többet a szabályozásról:",
 		"timeline_link": "Idővonal megtekintése",
@@ -79,9 +82,9 @@
 		"title": "Rólunk",
 		"mission": {
 			"title": "Küldetésünk",
-			"description": "A Stop Kriptovalidáció egy polgári kezdeményezés, amelynek célja, hogy felhívja a figyelmet a magyar kriptovalidációs törvényre. Küldetésünk, hogy tájékoztassuk a magyar állampolgárokat erről a jogszabályról, amely veszélyezteti a pénzügyi szabadságot és a digitális biztonságot azzal, hogy világszinten egyedülálló validációs követelményeket ír elő a kriptovaluta-tranzakciókra.",
-			"privacy": "Meggyőződésünk, hogy a pénzügyi szabadság alapvető jog, és hogy a kriptoszolgáltatók szabad versenyének fenntartása elengedhetetlen a magyar kriptotulajdonosok érdekeinek védelméhez. A kriptovalidációs törvény aláássa ezeket a védelmet, új kockázatoknak teszi ki az állampolgárokat, és arra kényszeríti a szolgáltatókat, hogy elhagyják az országot.",
-			"platform": "Platformunk könnyen érthető információkat nyújt a kriptovalidációs törvényről, nyomon követi a szolgáltatók helyzetét, és segít az állampolgároknak kapcsolatba lépni képviselőikkel, hogy kifejezzék aggályaikat.",
+			"description": "A Stop Kriptovalidáció polgári kezdeményezésként jött létre a magyar kriptovalidációs szabályozás és következményeinek dokumentálására. A validátori rendszer 2026. augusztus 7-én megszűnt; az oldal megőrzi a történetét, és követi a szolgáltatók visszatérését.",
+			"privacy": "Meggyőződésünk, hogy a pénzügyi szabadság és a kriptoszolgáltatók közötti szabad verseny fontos a magyar kriptotulajdonosok számára. Dokumentáljuk a korábbi szabályozás nyomán bevezetett korlátozásokat és azok feloldását.",
+			"platform": "Az idővonal jogszabályokra, nyilvános közleményekre és saját megkereséseinkre adott válaszokra támaszkodik. A szolgáltatói státuszok mellett a korábbi parlamenti szavazás adatait is megőrizzük. Pontosítási és frissítési javaslatokat a kapcsolati e-mail-címen fogadunk.",
 			"inspiration": "Ezt a weboldalt a <fightChatPolicyLink>Fight Chat Control</fightChatPolicyLink> projekt inspirálta, amely az EU Chat Control szabályozása ellen küzd. Bátorítunk mindenkit, hogy vegyen részt abban a kezdeményezésben is.",
 			"disclaimer": "Nem vagyunk semmilyen politikai párttal kapcsolatban."
 		},

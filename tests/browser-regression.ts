@@ -56,10 +56,14 @@ async function checkBaseline(name: string): Promise<void> {
 	const fingerprint = createHash("sha256")
 		.update(JSON.stringify(pageFingerprint(html)))
 		.digest("hex");
+	if (process.argv.includes("--print-baseline")) {
+		console.log(`BASELINE ${name}-${activeLanguage} ${fingerprint}`);
+		return;
+	}
 	assert.equal(
 		fingerprint,
 		baseline[`${name}-${activeLanguage}` as keyof typeof baseline],
-		`${name} (${activeLanguage}) changed from the original content/design baseline`,
+		`${name} (${activeLanguage}) changed from the approved content/design baseline`,
 	);
 	checks++;
 }

@@ -32,7 +32,7 @@ afterAll(async () => {
 describe("production page parity", () => {
 	for (const [name, path] of Object.entries(PAGES)) {
 		for (const lang of ["hu", "en"] as const) {
-			test(`${name} (${lang}) matches the pre-migration production site`, async () => {
+			test(`${name} (${lang}) matches the approved content/design baseline`, async () => {
 				const response = await fetch(`${server.baseUrl}${localizePath(path, lang)}`);
 				expect(response.status).toBe(200);
 				const html = await response.text();

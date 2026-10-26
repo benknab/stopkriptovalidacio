@@ -6,15 +6,15 @@
 	"seo": {
 		"home": {
 			"title": "Crypto validation has ended | Stop Kriptovalidáció",
-			"description": "Hungary's harmful crypto validation regime has ended. Follow the return of providers that announced restrictions and review the regulation's history."
+			"description": "Hungary's crypto validation regime ended on August 7, 2026. Follow affected providers' return and review the regulation's history."
 		},
 		"about": {
 			"title": "About | Stop Kriptovalidáció - Crypto Validation Hungary",
-			"description": "Citizen-led initiative documenting Hungary's crypto validation law. Learn about crypto validator regulations and contact your representative."
+			"description": "Citizen-led initiative documenting Hungary's former crypto validation regime, returning service providers, and parliamentary votes."
 		},
 		"crypto_validation": {
-			"title": "What is Crypto Validation? | Crypto Validator Hungary",
-			"description": "The law does not define what crypto validation means. Learn about crypto validator requirements and regulatory consequences."
+			"title": "Crypto Validation: Repeal and History | Stop Kriptovalidáció",
+			"description": "Hungary's crypto validation requirement ended on August 7, 2026. A sourced overview of the former validator system and its repeal."
 		},
 		"vote_history": {
 			"title": "T/11922 Vote | Stop Crypto Validation",
@@ -39,7 +39,7 @@
 		"description_link": "crypto validation",
 		"description_line_1_after": " introduced in 2025 made the conversion of crypto-assets subject to a review, while failure to obtain validation threatened Hungarian users with criminal proceedings and even prison sentences.",
 		"description_line_2": "Because the rules were unclear, several providers limited or stopped their services in Hungary.",
-		"description_line_3": "The system ended in summer 2026.",
+		"description_line_3": "The system ended on August 7, 2026.",
 		"restricted": "Restricted",
 		"closed": "Closed",
 		"returned_or_returning": "Returning",
@@ -52,22 +52,25 @@
 		}
 	},
 	"crypto_validation": {
-		"title": "What is crypto validation?",
-		"intro": "Act LXVII of 2025 introduced the concept of \"crypto-asset exchange validation service.\" The law mandates validation requirements but does not define what validation actually means.",
-		"unique_title": "Globally unique",
-		"unique_text": "The concept of crypto validation exists only in Hungary. No other country has introduced similar requirements. The European Union's MiCA regulation does not include this type of validation obligation.",
+		"title": "What was crypto validation?",
+		"intro": "Crypto validation was a review associated with crypto-asset exchange under Hungary's rules introduced in 2025. The crypto validation requirement ended on August 7, 2026.",
+		"current_status": "Is crypto validation still required?",
+		"current_status_text": "No: when Act XXXVIII of 2026 entered into force on August 7, 2026, it removed the statutory basis for the validator system, terminated validator licences, and repealed the related Criminal Code offenses. This does not mean that every provider that imposed restrictions has automatically returned to Hungary.",
+		"history_title": "The former rules — historical overview",
+		"unique_title": "An additional Hungarian requirement",
+		"unique_text": "Hungary introduced a validation requirement in addition to MiCA. The European Union's MiCA regulation does not require this validator system.",
 		"criminal_title": "Criminal liability",
-		"criminal_text": "Crypto-asset exchange without validation constitutes a criminal offense in Hungary. The regulation prescribes criminal liability rather than administrative sanctions – this is unprecedented in international comparison.",
-		"what_we_know": "What the law requires",
-		"what_we_know_text": "Crypto-asset service providers can only perform crypto-asset exchanges if validated by a validation service provider.",
-		"what_we_dont_know": "What is not defined",
-		"what_we_dont_know_text": "The law does not specify what validation means exactly, what processes it involves, or what criteria make a transaction considered validated.",
-		"validator_title": "What is a crypto validator?",
-		"validator_intro": "A crypto validator (officially \"crypto-asset exchange validation service provider\") is an SZTFH-licensed company that validates crypto-asset exchange transactions according to the law.",
-		"validator_requirements": "Validator licensing",
-		"validator_requirements_text": "Validator service providers must have an SZTFH license. According to the SZTFH registry, as of May 10, 2026, two active validators are listed: Caduceus Zrt. and Mikroháló Kft.",
-		"validator_problem": "The situation",
-		"validator_problem_text": "The exact content of validation is not defined in the legislation. Some service providers choose to leave Hungary rather than attempt to comply with unclear requirements.",
+		"criminal_text": "The former regulation attached criminal liability to crypto-asset exchange. The Criminal Code headings on crypto-asset abuse and providing unauthorized crypto-asset exchange services were repealed on August 7, 2026.",
+		"what_we_know": "The former validation requirement",
+		"what_we_know_text": "Act LXVII of 2025 made crypto-asset exchange services subject to a validation service provider's involvement. Act XXXVIII of 2026 ended that system.",
+		"what_we_dont_know": "Regulatory uncertainty",
+		"what_we_dont_know_text": "Uncertainty about the precise content and practical implementation of validation made it difficult for providers to adapt. The timeline preserves the legislation, announcements, and provider decisions from that period.",
+		"validator_title": "What was a crypto validator?",
+		"validator_intro": "A crypto validator (officially a \"crypto-asset exchange validation service provider\") was a company operating under an SZTFH licence. Its role was to validate crypto-asset exchange transactions; this was distinct from the technical validator role in blockchain networks.",
+		"validator_requirements": "Former licensing requirements",
+		"validator_requirements_text": "The SZTFH registry listed two active validators as of May 10, 2026: Caduceus Zrt. and Mikroháló Kft. Validator licences ceased to have effect on August 7, 2026.",
+		"validator_problem": "Providers after the repeal",
+		"validator_problem_text": "The end of the validator system did not automatically restore restricted services. The homepage separately tracks announced returns, actual service restorations, and remaining restrictions.",
 		"sources_title": "Sources",
 		"sources_text": "Read more about the regulation in these sources:",
 		"timeline_link": "View timeline",
@@ -79,9 +82,9 @@
 		"title": "About",
 		"mission": {
 			"title": "Our Mission",
-			"description": "Stop Crypto Validation is a citizen-led initiative created to raise awareness about Hungary's crypto validation law. Our mission is to inform Hungarian citizens about this legislation, which threatens financial freedom and digital security by mandating globally unique validation requirements on cryptocurrency transactions.",
-			"privacy": "We believe that financial freedom is a fundamental right, and that maintaining free competition among crypto service providers is essential for protecting the interests of Hungarian crypto owners. The crypto validation law undermines these protections, exposing citizens to new risks and forcing service providers to leave the country.",
-			"platform": "Our platform provides easy-to-understand information about the crypto validation law, tracks service provider status, and helps citizens contact their representatives to express their concerns.",
+			"description": "Stop Crypto Validation began as a citizen-led initiative documenting Hungary's crypto validation rules and their consequences. The validator system ended on August 7, 2026; the site preserves its history and tracks providers' return.",
+			"privacy": "We believe financial freedom and competition among crypto service providers matter for Hungarian crypto owners. We document restrictions introduced following the former regulation and their removal.",
+			"platform": "The timeline draws on legislation, public announcements, and responses to our own inquiries. Alongside provider statuses, we preserve the historical parliamentary voting data. We welcome corrections and updates at our contact email address.",
 			"inspiration": "This website was inspired by the <fightChatPolicyLink>Fight Chat Control</fightChatPolicyLink> project, which fights against the EU Chat Control regulation. We encourage everyone to participate in that initiative as well.",
 			"disclaimer": "We are not affiliated with any political party."
 		},
