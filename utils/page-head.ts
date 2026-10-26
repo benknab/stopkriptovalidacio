@@ -54,8 +54,8 @@ export function getSourceHead(lang: SupportedLanguage, slug: string) {
 	return {
 		meta: [
 			{ title: t("source.page_title", lang, { title: source.title[lang] }) },
-			{ name: "description", content: t("source.page_description", lang) },
-			{ name: "robots", content: "noindex, nofollow" },
+			{ name: "description", content: source.summary?.[lang] ?? source.title[lang] },
+			{ name: "robots", content: "index, follow" },
 		],
 		links: [
 			{ rel: "canonical", href: buildCanonicalUrl(`/forras/${slug}`, lang) },

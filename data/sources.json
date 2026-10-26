@@ -1,5 +1,6 @@
 {
 	"etoro-email-visszateres": {
+		"publishedOn": "2026-09-18",
 		"title": {
 			"hu": "eToro – e-mailes megerősítés a kriptoszolgáltatások újraindításáról",
 			"en": "eToro – email confirmation of restored crypto services"
@@ -14,6 +15,7 @@
 		}
 	},
 	"bull-bitcoin-email-elerhetoseg": {
+		"publishedOn": "2026-09-16",
 		"title": {
 			"hu": "Bull Bitcoin ügyfélszolgálat – e-mailes megerősítés",
 			"en": "Bull Bitcoin support – email confirmation"
@@ -847,6 +849,7 @@
 		}
 	},
 	"coinbase-szovivo-nyilatkozat-2026-03-10": {
+		"publishedOn": "2026-03-11",
 		"title": {
 			"hu": "Coinbase szóvivői nyilatkozat",
 			"en": "Coinbase Spokesperson Statement"
@@ -1020,6 +1023,7 @@
 		}
 	},
 	"mi-hazank-valasz-2026-03-23": {
+		"publishedOn": "2026-03-23",
 		"title": {
 			"hu": "A Mi Hazánk Mozgalom válasza a kriptovalidációról",
 			"en": "Mi Hazánk Movement response on crypto validation"

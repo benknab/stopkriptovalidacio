@@ -303,6 +303,8 @@
 		}
 	},
 	"source": {
+		"published_on": "Közzétéve:",
+		"related_events": "Kapcsolódó események",
 		"page_title": "Forrás: {{title}}",
 		"page_description": "Elsődleges forrás a kriptovalidáció idővonaláról.",
 		"back_to_timeline": "Vissza az idővonalhoz",

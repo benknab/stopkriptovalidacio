@@ -9,6 +9,8 @@ export const sourceSchema = z.object({
 	archivedUrl: z.string().optional(),
 	summary: textI18nSchema.optional(),
 	text: textI18nSchema.optional(),
+	publishedOn: z.iso.date().optional(),
+	updatedOn: z.iso.date().optional(),
 });
 
 export type Source = z.infer<typeof sourceSchema>;

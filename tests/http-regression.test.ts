@@ -168,8 +168,8 @@ test("static sitemap has both language URLs, alternates and cache headers", asyn
 	expect(response.headers.get("content-type")).toContain("application/xml");
 	expect(response.headers.get("cache-control")).toBe("public, max-age=86400");
 	const $ = load(await response.text(), { xml: true });
-	expect($("url")).toHaveLength(8);
-	expect($("xhtml\\:link")).toHaveLength(24);
+	expect($("url")).toHaveLength(STATIC_PAGE_PATHS.length);
+	expect($("xhtml\\:link")).toHaveLength(STATIC_PAGE_PATHS.length * 3);
 	const locations = new Set(
 		$("loc")
 			.map((_, element) => $(element).text())
@@ -184,7 +184,9 @@ test("static sitemap has both language URLs, alternates and cache headers", asyn
 		const path = new URL(url).pathname;
 		const page = await fetch(`${server.baseUrl}${path}`, { redirect: "manual" });
 		expect(page.status, url).toBe(200);
-		expect(load(await page.text())("link[rel=canonical]").attr("href")).toBe(url);
+		const pageHtml = load(await page.text());
+		expect(pageHtml("link[rel=canonical]").attr("href")).toBe(url);
+		expect(pageHtml("meta[name=robots]").attr("content"), url).toBe("index, follow");
 	}
 	for (const element of $("xhtml\\:link").toArray()) {
 		expect(locations.has($(element).attr("href") ?? "")).toBe(true);

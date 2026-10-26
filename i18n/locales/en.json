@@ -303,6 +303,8 @@
 		}
 	},
 	"source": {
+		"published_on": "Published:",
+		"related_events": "Related events",
 		"page_title": "Source: {{title}}",
 		"page_description": "First-party source from the crypto validation timeline.",
 		"back_to_timeline": "Back to timeline",

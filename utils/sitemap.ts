@@ -1,10 +1,12 @@
 import { buildCanonicalUrl, buildHreflangUrls } from "./seo.ts";
+import { FIRST_PARTY_SOURCE_PATHS } from "./static-pages.ts";
 
 const SITEMAP_PAGES = [
 	{ path: "/", priority: "1.0", changefreq: "weekly" },
 	{ path: "/kriptovalidalas", priority: "0.9", changefreq: "weekly" },
 	{ path: "/szavazas", priority: "0.8", changefreq: "weekly" },
 	{ path: "/rolunk", priority: "0.8", changefreq: "monthly" },
+	...FIRST_PARTY_SOURCE_PATHS.map((path) => ({ path, priority: "0.7", changefreq: "monthly" })),
 ];
 const LANGUAGES = ["hu", "en"] as const;
 

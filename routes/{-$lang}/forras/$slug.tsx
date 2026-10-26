@@ -6,6 +6,9 @@ import { Link } from "../../../components/link.tsx";
 import { getSourceHead } from "../../../utils/page-head.ts";
 import { sources } from "../../../data/sources.ts";
 import { t } from "../../../i18n/index.ts";
+import { events } from "../../../data/events.ts";
+import { getEventPath } from "../../../utils/event-path.ts";
+import { formatDate } from "../../../utils/format-date.ts";
 
 export const Route = createFileRoute("/{-$lang}/forras/$slug")({
 	beforeLoad: ({ params }) => {
@@ -22,6 +25,9 @@ function SourceDetail(): JSX.Element {
 	const { lang } = Route.useRouteContext();
 	const currentPath = usePagePath();
 	const title = source.title[lang];
+	const relatedEvents = Object.entries(events).filter(
+		([, event]) => event.type !== "telegram" && event.sourceSlugs.has(slug),
+	);
 
 	return (
 		<Layout lang={lang} currentPath={currentPath}>
@@ -42,6 +48,12 @@ function SourceDetail(): JSX.Element {
 
 			{/* Title */}
 			<h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mb-6">{title}</h1>
+			{source.publishedOn && (
+				<p className="text-sm text-slate-600 mb-6">
+					{t("source.published_on", lang)}{" "}
+					<time dateTime={source.publishedOn}>{formatDate(source.publishedOn, lang)}</time>
+				</p>
+			)}
 
 			{/* Summary */}
 			{source.summary && <p className="text-lg text-slate-600 leading-relaxed mb-8">{source.summary[lang]}</p>}
@@ -53,6 +65,20 @@ function SourceDetail(): JSX.Element {
 					<blockquote className="bg-slate-50 border-l-4 border-slate-300 rounded-r-lg p-6 text-slate-700 leading-relaxed whitespace-pre-line">
 						{source.text[lang]}
 					</blockquote>
+				</section>
+			)}
+			{relatedEvents.length > 0 && (
+				<section className="mt-8">
+					<h2 className="text-lg font-semibold text-slate-900 mb-4">{t("source.related_events", lang)}</h2>
+					<ul className="space-y-3">
+						{relatedEvents.map(([eventSlug, event]) => (
+							<li key={eventSlug}>
+								<Link href={getEventPath(eventSlug, event)} lang={lang}>
+									{event.title[lang]}
+								</Link>
+							</li>
+						))}
+					</ul>
 				</section>
 			)}
 		</Layout>
