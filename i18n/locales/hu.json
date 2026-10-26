@@ -133,6 +133,7 @@
 		"page_updated": "Az oldal tartalma frissítve:",
 		"coming_soon": "Hamarosan..."
 	},
+	"markdown": { "canonical": "Kanonikus URL" },
 	"impact": {
 		"title": "Ön is érintett",
 		"description": "A szabályozás nem csak a szolgáltatókat, hanem minden magyar kriptotulajdonost közvetlenül érint.",

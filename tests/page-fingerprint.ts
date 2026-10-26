@@ -60,7 +60,8 @@ export function pageFingerprint(html: string) {
 				.map((_, element) => [$(element).attr("name") ?? $(element).attr("property"), $(element).attr("content")])
 				.toArray()
 				.sort(),
-			links: $("head link[rel=canonical], head link[rel=alternate]")
+			// Markdown alternate coverage is verified independently by HTTP tests.
+			links: $("head link[rel=canonical], head link[rel=alternate][hreflang]")
 				.map((_, element) => [$(element).attr("rel"), $(element).attr("href"), $(element).attr("hreflang")])
 				.toArray()
 				.sort(),

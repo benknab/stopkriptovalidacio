@@ -13,6 +13,8 @@ import { PUBLIC_PAGE_PATHS, STATIC_PAGE_PATHS } from "../utils/static-pages.ts";
 import { SITE_URL } from "../constants/seo.ts";
 import { events } from "../data/events.ts";
 import { t } from "../i18n/index.ts";
+import { getMarkdownPath } from "../utils/markdown-path.ts";
+import { getPathLanguage } from "../utils/localized-path.ts";
 
 const executeFile = promisify(execFile);
 const PAGES = {
@@ -68,8 +70,8 @@ test("every exported page and language alternate has a self-canonical URL withou
 		expect($("link[rel=canonical]").attr("href"), path).toBe(`${SITE_URL}${path}`);
 		if ($("meta[property='og:url']").length)
 			expect($("meta[property='og:url']").attr("content")).toBe(`${SITE_URL}${path}`);
-		expect($("link[rel=alternate]")).toHaveLength(3);
-		for (const element of $("link[rel=alternate]").toArray()) {
+		expect($("link[rel=alternate][hreflang]")).toHaveLength(3);
+		for (const element of $("link[rel=alternate][hreflang]").toArray()) {
 			const href = $(element).attr("href") ?? "";
 			expect(exportedUrls.has(href), `${path} has a redirecting or unexported alternate: ${href}`).toBe(true);
 		}
@@ -245,19 +247,52 @@ test("static sitemap has both language URLs, alternates and cache headers", asyn
 test("every published static asset is served byte-for-byte", async () => {
 	async function checkDirectory(directory: string): Promise<void> {
 		const entries = await readdir(`static/${directory}`, { withFileTypes: true });
-		await Promise.all(
-			entries.map(async (entry) => {
-				const relative = `${directory}${entry.name}`;
-				if (entry.isDirectory()) return checkDirectory(`${relative}/`);
-				if (entry.name === "_headers") return; // Pages interprets this configuration; it is not a public asset.
-				const response = await fetch(`${server.baseUrl}/${relative}`);
-				expect(response.status, relative).toBe(200);
-				expect(Buffer.from(await response.arrayBuffer()), relative).toEqual(await readFile(`static/${relative}`));
-			}),
-		);
+		// Bound connections so a large image directory does not leave hundreds of
+		// idle workerd sockets for the subsequent document/header checks to reuse.
+		for (let offset = 0; offset < entries.length; offset += 8) {
+			await Promise.all(
+				entries.slice(offset, offset + 8).map(async (entry) => {
+					const relative = `${directory}${entry.name}`;
+					if (entry.isDirectory()) return checkDirectory(`${relative}/`);
+					if (entry.name === "_headers") return; // Pages interprets this configuration; it is not a public asset.
+					const response = await fetch(`${server.baseUrl}/${relative}`);
+					expect(response.status, relative).toBe(200);
+					expect(Buffer.from(await response.arrayBuffer()), relative).toEqual(await readFile(`static/${relative}`));
+				}),
+			);
+		}
 	}
 	await checkDirectory("");
 }, 20000);
+
+test("every indexable HTML page advertises a static Markdown alternate with canonical headers", async () => {
+	const sitemap = await (await fetch(`${server.baseUrl}/sitemap.xml`)).text();
+	const index = await (await fetch(`${server.baseUrl}/llms.txt`)).text();
+	const full = await (await fetch(`${server.baseUrl}/llms-full.txt`)).text();
+	for (const path of STATIC_PAGE_PATHS) {
+		const markdownPath = getMarkdownPath(path, getPathLanguage(path));
+		const $ = load(await (await fetch(`${server.baseUrl}${path}`, { headers: { Accept: "*/*" } })).text());
+		expect($("link[rel=alternate][type='text/markdown']").attr("href")).toBe(`${SITE_URL}${markdownPath}`);
+		const response = await fetch(`${server.baseUrl}${markdownPath}`);
+		expect(response.status, markdownPath).toBe(200);
+		expect(response.headers.get("content-type")).toContain("text/markdown");
+		expect(response.headers.get("x-robots-tag")).toBe("noindex, follow");
+		expect(response.headers.get("link")).toContain(`<${SITE_URL}${path}>; rel="canonical"`);
+		const content = await response.text();
+		expect(content).toContain(`${SITE_URL}${path}`);
+		expect(content).toMatch(/^# .+/);
+		expect(content).not.toContain("<script");
+		expect(full).toContain(content);
+		expect(index).toContain(`${SITE_URL}${markdownPath}`);
+		expect(sitemap).not.toContain(markdownPath);
+		const head = await fetch(`${server.baseUrl}${markdownPath}`, { method: "HEAD" });
+		expect(head.status).toBe(200);
+		expect(head.headers.get("content-type")).toBe(response.headers.get("content-type"));
+		expect(await head.text()).toBe("");
+	}
+	for (const path of ["/nincs-ilyen-oldal.md", "/forras/parlament-11922.md"])
+		expect((await fetch(`${server.baseUrl}${path}`)).status).toBe(404);
+});
 
 test("maintenance scripts use Node.js without posting or writing data", async () => {
 	for (const script of ["inspect-current-winners", "backfill-mps-kpn-ids"]) {

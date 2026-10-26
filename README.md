@@ -91,6 +91,19 @@ Provider detail pages are registered in `data/provider-pages.ts`, with an explic
 Their summaries reuse exchange translations and their histories reuse timeline events. Add a page only when its status
 has linked evidence. The `/hatter/` page exposes background events without requiring the timeline's JavaScript filter.
 
+### Agent-readable exports
+
+The finalizer generates a `.md` alternate for every indexable page, plus `/llms.txt` and `/llms-full.txt`.
+Homepages use `/index.md` and `/en/index.md`; other URLs replace their trailing slash with `.md`.
+Markdown is extracted from our own prerendered `<main>` at build time, so translations, source quotations and default
+filter content stay aligned with the HTML. Navigation, scripts and interactive filter controls are omitted.
+Background events remain available at `/hatter.md`, and all default voting records are included at `/szavazas.md`.
+
+HTML advertises the alternate in its head. Generated Pages headers mark Markdown `noindex, follow`, set its content type,
+and link to the canonical HTML. Only HTML URLs appear in the sitemap. No content negotiation or production backend is
+required; regular HTML URLs always return HTML. The exports are available after `pnpm build` through `pnpm preview`.
+Register new pages in `utils/static-pages.ts` with their content dates and canonical/indexable head metadata to include them.
+
 The global 404 fallback keeps its prerendered HTML and stylesheet but does not load the app hydration runtime.
 A small inline script selects its document language and home link from the requested URL, without a backend.
 

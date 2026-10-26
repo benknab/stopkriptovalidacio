@@ -3,6 +3,7 @@ import { buildJsonLd, buildDocumentJsonLd } from "../components/seo/json-ld.tsx"
 import { sources } from "../data/sources.ts";
 import { type SupportedLanguage, t } from "../i18n/index.ts";
 import { buildCanonicalUrl, buildHreflangUrls } from "./seo.ts";
+import { getMarkdownPath } from "./markdown-path.ts";
 
 const ICON_LINKS = [
 	{ rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
@@ -36,6 +37,7 @@ export function getPageHead(lang: SupportedLanguage, pageId: PageId, path: strin
 		],
 		links: [
 			{ rel: "canonical", href: buildCanonicalUrl(path, lang) },
+			{ rel: "alternate", type: "text/markdown", href: `${SITE_URL}${getMarkdownPath(path, lang)}` },
 			...ICON_LINKS,
 			...buildHreflangUrls(path).map(({ lang, url }) => ({ rel: "alternate", hrefLang: lang, href: url })),
 		],
@@ -59,6 +61,7 @@ export function getSourceHead(lang: SupportedLanguage, slug: string) {
 		],
 		links: [
 			{ rel: "canonical", href: buildCanonicalUrl(`/forras/${slug}`, lang) },
+			{ rel: "alternate", type: "text/markdown", href: `${SITE_URL}${getMarkdownPath(`/forras/${slug}`, lang)}` },
 			...ICON_LINKS,
 			...buildHreflangUrls(`/forras/${slug}`).map(({ lang, url }) => ({ rel: "alternate", hrefLang: lang, href: url })),
 		],
@@ -94,6 +97,7 @@ export function getDocumentHead(lang: SupportedLanguage, path: string, title: st
 		],
 		links: [
 			{ rel: "canonical", href: buildCanonicalUrl(path, lang) },
+			{ rel: "alternate", type: "text/markdown", href: `${SITE_URL}${getMarkdownPath(path, lang)}` },
 			...ICON_LINKS,
 			...buildHreflangUrls(path).map(({ lang, url }) => ({ rel: "alternate", hrefLang: lang, href: url })),
 		],

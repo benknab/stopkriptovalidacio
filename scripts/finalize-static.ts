@@ -4,6 +4,7 @@ import { load } from "cheerio";
 import { STATIC_PAGE_PATHS } from "../utils/static-pages.ts";
 import { buildSitemap } from "../utils/sitemap.ts";
 import { localizePath } from "../utils/localized-path.ts";
+import { exportMarkdown } from "./markdown-export.ts";
 
 const OUTPUT_DIRECTORY = "dist/client";
 
@@ -27,6 +28,7 @@ await writeFile(join(OUTPUT_DIRECTORY, "404.html"), notFound.html());
 await writeFile(join(OUTPUT_DIRECTORY, "404/index.html"), notFound.html());
 
 await writeFile(join(OUTPUT_DIRECTORY, "sitemap.xml"), buildSitemap());
+await exportMarkdown(OUTPUT_DIRECTORY);
 
 async function checkNoWorker(directory: string): Promise<void> {
 	for (const entry of await readdir(directory, { withFileTypes: true })) {

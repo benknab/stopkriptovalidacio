@@ -133,6 +133,7 @@
 		"page_updated": "Page content updated:",
 		"coming_soon": "Coming soon..."
 	},
+	"markdown": { "canonical": "Canonical URL" },
 	"impact": {
 		"title": "You Are Impacted",
 		"description": "This regulation affects not just service providers, but every Hungarian crypto owner directly.",
