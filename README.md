@@ -40,6 +40,7 @@ pnpm deploy                    # Build and deploy the static export to Cloudflar
 pnpm check                     # Format, lint, type check
 pnpm test                      # Production build + unit/component/HTTP regression tests
 pnpm test:browser              # Browser regression tests (requires agent-browser)
+pnpm audit:search              # Read-only production crawl/agent-discovery report
 pnpm setup                     # Install the optional pre-commit hook
 ```
 
@@ -103,6 +104,9 @@ HTML advertises the alternate in its head. Generated Pages headers mark Markdown
 and link to the canonical HTML. Only HTML URLs appear in the sitemap. No content negotiation or production backend is
 required; regular HTML URLs always return HTML. The exports are available after `pnpm build` through `pnpm preview`.
 Register new pages in `utils/static-pages.ts` with their content dates and canonical/indexable head metadata to include them.
+
+See [Search visibility checks](search-visibility.md) for the bilingual query set, optional Brave API rank observations,
+Cloudflare crawler checks, AI citation records and Umami referral monitoring.
 
 The global 404 fallback keeps its prerendered HTML and stylesheet but does not load the app hydration runtime.
 A small inline script selects its document language and home link from the requested URL, without a backend.

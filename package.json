@@ -15,6 +15,7 @@
 		"test:browser": "node tests/browser-regression.ts",
 		"setup": "node scripts/setup-hooks.ts",
 		"inspect-current-winners": "node scripts/inspect-current-winners.ts",
+		"audit:search": "node --env-file-if-exists=.env scripts/search-visibility.ts",
 		"backfill-mps-kpn-ids": "node scripts/backfill-mps-kpn-ids.ts",
 		"post-telegram": "node --env-file-if-exists=.env scripts/post-telegram.ts",
 		"download-mp-images": "node scripts/download-mp-images.ts"

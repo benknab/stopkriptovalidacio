@@ -1,0 +1,50 @@
+[
+	{
+		"id": "validation-hu",
+		"lang": "hu",
+		"query": "Kell még kriptovalidáció Magyarországon?",
+		"targetPath": "/kriptovalidalas/"
+	},
+	{
+		"id": "revolut-hu",
+		"lang": "hu",
+		"query": "Revolut kripto Magyarország elérhetőség",
+		"targetPath": "/szolgaltatok/revolut/"
+	},
+	{
+		"id": "etoro-hu",
+		"lang": "hu",
+		"query": "eToro kripto visszatérés Magyarországra",
+		"targetPath": "/szolgaltatok/etoro/"
+	},
+	{
+		"id": "bull-bitcoin-hu",
+		"lang": "hu",
+		"query": "Bull Bitcoin Magyarország elérhető",
+		"targetPath": "/szolgaltatok/bull-bitcoin/"
+	},
+	{
+		"id": "validation-en",
+		"lang": "en",
+		"query": "Is crypto validation still required in Hungary?",
+		"targetPath": "/en/kriptovalidalas/"
+	},
+	{
+		"id": "revolut-en",
+		"lang": "en",
+		"query": "Are Revolut crypto services available in Hungary?",
+		"targetPath": "/en/szolgaltatok/revolut/"
+	},
+	{
+		"id": "etoro-en",
+		"lang": "en",
+		"query": "Has eToro restored crypto services in Hungary?",
+		"targetPath": "/en/szolgaltatok/etoro/"
+	},
+	{
+		"id": "coincash-en",
+		"lang": "en",
+		"query": "CoinCash Hungary services returning",
+		"targetPath": "/en/szolgaltatok/coincash/"
+	}
+]

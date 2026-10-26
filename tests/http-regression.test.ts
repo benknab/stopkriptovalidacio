@@ -295,7 +295,7 @@ test("every indexable HTML page advertises a static Markdown alternate with cano
 });
 
 test("maintenance scripts use Node.js without posting or writing data", async () => {
-	for (const script of ["inspect-current-winners", "backfill-mps-kpn-ids"]) {
+	for (const script of ["inspect-current-winners", "backfill-mps-kpn-ids", "search-visibility"]) {
 		const result = await executeFile(process.execPath, [`scripts/${script}.ts`, "--help"]);
 		expect(result.stdout).toContain("Usage:");
 		expect(result.stdout).toContain("pnpm");
