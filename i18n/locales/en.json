@@ -182,7 +182,9 @@
 		"return_announced_on": "Return announced:",
 		"return_confirmed_on": "Return confirmed:",
 		"returned_on": "Returned:",
-		"revolut": { "summary": "Crypto services ended." },
+		"revolut": {
+			"summary": "Buying, selling, sending, and receiving cryptoassets are available again."
+		},
 		"strike": { "summary": "Buy/sell discontinued." },
 		"etoro": { "summary": "Cryptoasset trading, staking, and the eToro Crypto Wallet are available again." },
 		"coincash": { "summary": "Began gradually restoring its services after receiving its MiCA licence." },

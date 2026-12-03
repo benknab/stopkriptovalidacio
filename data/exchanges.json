@@ -1,7 +1,9 @@
 {
 	"revolut": {
 		"name": "Revolut",
-		"status": "restricted",
+		"status": "operating",
+		"returnStatus": "returned",
+		"returnDate": "2026-11-30",
 		"leaveDate": "2025-12-18"
 	},
 	"strike": {

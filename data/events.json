@@ -27,6 +27,20 @@
 		"sourceSlugs": ["bull-bitcoin-email-elerhetoseg"],
 		"exchangeSlugs": ["bull-bitcoin"]
 	},
+	"revolut-kriptoszolgaltatasok-ujrainditasa": {
+		"date": "2026-11-30",
+		"type": "secondary",
+		"title": {
+			"hu": "A Revolut újraindítja kriptoszolgáltatásait Magyarországon",
+			"en": "Revolut restores crypto services in Hungary"
+		},
+		"summary": {
+			"hu": "Közel egy évvel a kivezetést követően, november 30-án ismét megjelent a kriptoszolgáltatás a magyar felhasználók Revolut-alkalmazásában. A RevB beszámolója szerint újra elérhető a kriptoeszközök vétele, eladása, valamint külső tárcára küldése és fogadása.",
+			"en": "Nearly a year after their withdrawal, crypto services reappeared in the Revolut app for Hungarian users on November 30. According to RevB, buying, selling, and sending cryptoassets to and receiving them from external wallets are available again."
+		},
+		"sourceSlugs": ["revolut-revb-2026-11-30", "revolut-telex-2026-11-30"],
+		"exchangeSlugs": ["revolut"]
+	},
 	"t-11922-benyujtva": {
 		"date": "2025-05-13",
 		"type": "primary",

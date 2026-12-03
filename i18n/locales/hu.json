@@ -182,7 +182,9 @@
 		"return_announced_on": "Visszatérés bejelentve:",
 		"return_confirmed_on": "Visszatérés megerősítve:",
 		"returned_on": "Visszatért:",
-		"revolut": { "summary": "Kriptoszolgáltatások megszűntek." },
+		"revolut": {
+			"summary": "Ismét elérhető a kriptoeszközök vétele, eladása, küldése és fogadása."
+		},
 		"strike": { "summary": "Vásárlás és eladás megszűnt." },
 		"etoro": { "summary": "Ismét elérhető a kriptoeszköz-kereskedés, a staking és az eToro Crypto Wallet." },
 		"coincash": { "summary": "MiCA-engedély birtokában megkezdte szolgáltatásainak fokozatos újraindítását." },

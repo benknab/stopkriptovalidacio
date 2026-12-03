@@ -29,6 +29,30 @@
 			"en": "Hi Ben,\nWe can confirm that Bull Bitcoin services are currently available to residents of Hungary. Our normal services are available with EUR funding rails. Yes, you may indicate this on your site.\nThanks Ben!\nTake care."
 		}
 	},
+	"revolut-revb-2026-11-30": {
+		"publishedOn": "2026-11-30",
+		"title": {
+			"hu": "RevB.hu",
+			"en": "RevB.hu"
+		},
+		"originalUrl": "https://revb.hu/ujra-van-revolut-kripto-magyarorszagon/",
+		"summary": {
+			"hu": "A RevB beszámolója szerint 2026. november 30-án ismét megjelent a Kripto fül a magyar felhasználók Revolut-alkalmazásában, és KYC-azonosítást követően újra lehet kriptoeszközöket vásárolni és eladni. Elérhető a kriptoeszközök külső tárcára küldése és fogadása, valamint a kriptoeszközökkel kapcsolatos 20 oktatási tananyag is.",
+			"en": "RevB reports that the Crypto tab reappeared in the Revolut app for Hungarian users on November 30, 2026, and that cryptoassets can again be bought and sold after KYC verification. Sending cryptoassets to and receiving them from external wallets is available, as are 20 crypto-related learning courses."
+		}
+	},
+	"revolut-telex-2026-11-30": {
+		"publishedOn": "2026-11-30",
+		"title": {
+			"hu": "Telex",
+			"en": "Telex"
+		},
+		"originalUrl": "https://telex.hu/gazdasag/2026/11/30/revolut-kripto-visszatert",
+		"summary": {
+			"hu": "A Telex a RevB beszámolójára hivatkozva arról ír, hogy közel egy évvel a kivezetést követően ismét elérhetők a kriptotermékek a magyar Revolut-felhasználók számára. A cikk szerint a visszatérést a validálási kötelezettség 2026 nyarán történt eltörlése tette lehetővé, amely után a MiCA-engedély elegendő a szolgáltatás nyújtásához.",
+			"en": "Citing RevB, Telex reports that crypto products are available again to Hungarian Revolut users nearly a year after their withdrawal. According to the article, the return followed the repeal of the validation requirement in summer 2026, after which a MiCA licence is sufficient to provide the service."
+		}
+	},
 	"parlament-11922": {
 		"title": {
 			"hu": "T/11922 Törvényjavaslat (PDF)",

@@ -12,5 +12,9 @@ export const providerPages: Record<string, { statusEventSlug: string; publishedO
 		updatedOn: "2026-10-26",
 	},
 	coincash: { statusEventSlug: "coincash-visszateres-bejelentese", publishedOn: "2026-10-26", updatedOn: "2026-10-26" },
-	revolut: { statusEventSlug: "revolut-kivonulas", publishedOn: "2026-10-26", updatedOn: "2026-10-26" },
+	revolut: {
+		statusEventSlug: "revolut-kriptoszolgaltatasok-ujrainditasa",
+		publishedOn: "2026-10-26",
+		updatedOn: "2026-12-03",
+	},
 };
